@@ -10,11 +10,12 @@ context: |
   - 元数据存入 MySQL 8.4，字符集使用 utf8mb4。视频和封面存入 S3 兼容私有桶，Go 客户端使用 minio-go/v7。
   - 通过 yt-dlp 下载视频，按需调用 FFmpeg 合并音视频。
   - 前端使用原生 HTML、CSS 和 JavaScript，通过 Go embed.FS 嵌入静态资源。
-  - 本地使用 Podman Compose 编排 MySQL 和 RustFS。应用从环境变量读取配置，示例见 .env.example。
+  - 本地使用 Podman Compose 编排 MySQL、RustFS 和 RabbitMQ。应用从环境变量读取配置，示例见 .env.example。RabbitMQ 连接串 RABBITMQ_URL 仅供服务端使用，日志与错误不得包含凭证。
 
   架构与工程约定
-  - 单个 Go 进程提供 HTTP JSON API、静态页面和后台归档服务。首版由一个 worker 轮询 MySQL，串行处理任务。
-  - 用接口隔离数据访问、下载工具和对象存储，避免 HTTP 处理器或 worker 依赖具体实现。
+  - 单个 Go 进程提供 HTTP JSON API、静态页面和后台服务。目标架构使用 RabbitMQ 分发下载归档和英语转写任务，两条持久队列各有一个串行消费者。归档保持 created_at、id 升序，转写独立执行。
+  - MySQL 保存业务状态与待投递记录。发布端检查路由和发布确认，消费端持久化领取结果后手动确认。按至少一次投递设计，重复消息不得重复下载或触发重复计费。
+  - 用接口隔离数据访问、消息队列、下载工具和对象存储，避免 HTTP 处理器或 worker 依赖具体实现。
   - 以 migrations/ 下的手写 SQL 管理表结构，不启用 GORM AutoMigrate。时间统一使用 UTC。
   - Go 服务签发短时效预签名 GET URL，浏览器直接从私有对象存储读取视频和封面。
 

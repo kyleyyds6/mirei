@@ -30,7 +30,9 @@ func TestBuildArgs(t *testing.T) {
 				YTDLPBin: "yt-dlp", YTDLPProxy: tc.proxy, YTDLPCookiesFile: tc.cookies,
 			})
 			want := []string{
-				"--no-playlist", "--no-progress", "-f", format,
+				"--no-playlist", "--no-progress",
+				"--no-js-runtimes", "--js-runtimes", "node",
+				"-f", format,
 				"--merge-output-format", "mp4", "--write-thumbnail", "--write-info-json",
 				"-o", filepath.Join(outputDir, "media.%(ext)s"),
 			}

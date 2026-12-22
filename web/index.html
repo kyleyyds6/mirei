@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mirei · 个人视频归档库</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235747e4'/%3E%3Cpath d='M12 8L24 16 12 24Z' fill='white'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/app.js"></script>
+</head>
+<body>
+    <header class="container header">
+        <div class="brand">
+            <svg viewBox="0 0 44 40" width="42" height="40" aria-hidden="true">
+                <path fill="#9488ff" d="M1 30 10 7Q13 0 19 6L30 19 22 30 15 20 10 34Q8 38 4 36T1 30Z"/>
+                <path fill="#5945ea" d="M13 31 28 6Q33-1 36 8L43 31Q44 38 35 36L26 31 34 26 30 17 21 34Q18 38 14 36Q12 34 13 31"/>
+            </svg>
+            <h1>Mirei</h1>
+            <span>个人视频归档库</span>
+        </div>
+        <button id="theme" class="icon-btn" type="button" aria-label="深色模式" aria-pressed="false" title="切换深浅色">
+            <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+            <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+    </header>
+    <main class="container">
+        <section class="hero" aria-labelledby="archive-heading">
+            <svg class="landscape" viewBox="0 0 800 240" aria-hidden="true" preserveAspectRatio="xMaxYMax slice">
+                <defs>
+                    <linearGradient id="sky" x2="0" y2="1">
+                        <stop stop-color="#c4c5ff"/><stop offset=".57" stop-color="#ffdfde"/><stop offset=".86" stop-color="#ffd4ab"/>
+                    </linearGradient>
+                    <linearGradient id="lake" x2="0" y2="1">
+                        <stop stop-color="#ffd5c1"/><stop offset=".72" stop-color="#afa7f6"/><stop offset="1" stop-color="#9585ed"/>
+                    </linearGradient>
+                    <linearGradient id="ridge" x2="0" y2="1">
+                        <stop stop-color="#9285df"/><stop offset="1" stop-color="#ecb9da"/>
+                    </linearGradient>
+                    <path id="fir" d="M0 0-4 13-2 12-8 22-5 21-11 32-7 30-14 43-2 39-2 46 2 46 2 39 14 43 7 30 11 32 5 21 8 22 2 12 4 13Z"/>
+                    <g id="grove">
+                        <use href="#fir" transform="translate(0 8) scale(.8)"/><use href="#fir" x="13"/>
+                        <use href="#fir" transform="translate(26 15) scale(.7)"/><use href="#fir" transform="translate(37 6) scale(.9)"/>
+                    </g>
+                </defs>
+                <path fill="url(#sky)" d="M0 0h800v240H0z"/>
+                <circle cx="550" cy="92" r="50" fill="#fff2cf"/>
+                <g fill="#fff" opacity=".54">
+                    <path d="M295 73h128q-14-6-30-5-21-23-49-3-17-3-49 8M610 50h163q-33-8-52-6-17-10-28-6-17-16-41 1-21 0-42 11"/>
+                    <path d="M439 105h116l-24-4-23-1-12-3-29 4ZM258 40h90l-25-4-30-1ZM595 76h78l-28-3-19 1Z"/>
+                </g>
+                <path fill="url(#ridge)" d="M120 149l202-46 46 6 29-12 29-5 38-17 16 1 37 20 32 16 33 12 52-16 79-39 87 46v63H120Z"/>
+                <path fill="#f8e3f8" d="m395 98 31-6 38-17 16 1 37 20 25 13-34-10 6 8-32-19 6 10-16-13-17 16 4-12-33 18 9-10Z"/>
+                <path fill="#a499e4" d="M160 168l88-46 34 1 46-12 35 9 68 7 28 9 32 4 39 19 57-15 30-16 22-2 74-31 87 22v65H160Z"/>
+                <path fill="#8275d4" d="M0 91l142-9 143 48 63 6 23 10 38 4 47 17H0ZM544 167l34-10 31-6 59-28 37-6 95-47v101Z"/>
+                <path fill="url(#lake)" d="M0 166h800v74H0z"/>
+                <path fill="#fff0ce" d="M502 168h88l-49 2h-36zm22 6h74l-33 2-40-1zm-11 5h51l-42 2zm29 6h51l-37 2zm-16 6h32l-27 2zm14 7h34l-17 2z"/>
+                <path fill="none" stroke="#fff" opacity=".52" stroke-width="1.4" d="M400 185h54m15-9h13m7 22h41m-128 14h83m6-6h16m-5 22h37m14-16h56m-30-28h42m-263 17h21"/>
+                <g fill="#6c5abf">
+                    <path d="m580 175 57-14 29-11 60-21 74-3v58l-104-8Z"/>
+                    <use href="#grove" transform="translate(644 138) scale(.5)"/><use href="#grove" transform="translate(672 125) scale(.68)"/>
+                    <use href="#grove" transform="translate(707 109) scale(.9)"/>
+                    <path d="M0 115l184 20 98 12 63 17 62 18-407 5Z"/>
+                </g>
+                <g fill="#4e409d">
+                    <path d="M553 223q131-24 144-40l103-51v108H440Z"/>
+                    <use href="#grove" transform="translate(672 150) scale(1.1)"/><use href="#grove" transform="translate(709 109) scale(1.7)"/>
+                    <use href="#fir" transform="translate(783 68) scale(2.7)"/>
+                </g>
+                <g fill="#392e80">
+                    <path d="M578 240q68-19 105-21l117-53v74Z"/>
+                    <use href="#grove" transform="translate(635 185) scale(.95)"/><use href="#grove" transform="translate(682 151) scale(1.55)"/>
+                    <use href="#grove" transform="translate(766 118) scale(2.4)"/>
+                </g>
+                <g stroke="#564986" stroke-width="2" stroke-linecap="round" fill="none">
+                    <path d="M401 49q8-1 13 5 2-7 11-9m17-15q5 0 8 4 3-5 9-6m-84 34q6-1 9 3 2-5 8-6"/>
+                </g>
+            </svg>
+            <h2 id="archive-heading">归档新视频</h2>
+            <form id="archive-form" class="archive-form" novalidate>
+                <label class="url-field">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+                    <input id="video-url" type="url" inputmode="url" placeholder="粘贴视频链接" aria-label="视频链接" autocomplete="off" required>
+                </label>
+                <button id="submit-btn" type="submit" disabled>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+                    开始归档
+                </button>
+            </form>
+        </section>
+        <p id="message" role="status" hidden></p>
+
+        <section id="player-section" aria-labelledby="player-title" hidden>
+            <div class="bar">
+                <h2 id="player-title"></h2>
+                <button class="icon-btn" type="button" id="close-player" aria-label="关闭播放器">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+                </button>
+            </div>
+            <video id="player" controls playsinline></video>
+            <p id="media-error" role="alert" hidden>视频无法播放，请关闭后重新打开。</p>
+        </section>
+
+        <section class="library" aria-labelledby="library-title">
+            <div class="bar library-header">
+                <h2 id="library-title">我的归档 <span id="count">0</span></h2>
+                <div class="tools">
+                    <button id="refresh-btn" type="button" disabled aria-label="刷新归档">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.2 8.2 0 0 0-14-4L3 9m0-6v6h6M4 14a8.2 8.2 0 0 0 14 4l3-3m0 6v-6h-6"/></svg>
+                        <span>刷新</span>
+                    </button>
+                    <div class="views" role="group" aria-label="显示方式">
+                        <button class="icon-btn" type="button" data-view="grid" aria-pressed="true" aria-label="网格视图" title="网格视图">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                        </button>
+                        <button class="icon-btn" type="button" data-view="rows" aria-pressed="false" aria-label="列表视图" title="列表视图">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <p id="list-error" role="status" hidden></p>
+            <div id="empty">
+                <svg viewBox="0 0 196 132" width="180" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="folder" x2=".3" y2="1"><stop stop-color="#b1acff"/><stop offset="1" stop-color="#7a6bee"/></linearGradient>
+                    </defs>
+                    <ellipse cx="98" cy="118" rx="72" ry="6" fill="#8775fc" opacity=".14"/>
+                    <path fill="#7161de" d="M43 109 36 49q-1-7 6-7h32l11 10h62q8 0 7 8l-7 50Z"/>
+                    <g transform="rotate(-13 89 64)">
+                        <rect x="54" y="28" width="73" height="65" rx="7" fill="#e3dfff" stroke="#c3bbff"/>
+                        <path d="M63 37h54M63 45h54" stroke="white" stroke-width="4" stroke-dasharray="5 4"/>
+                    </g>
+                    <g transform="rotate(9 113 62)">
+                        <rect x="78" y="21" width="68" height="72" rx="9" fill="#fafaff" stroke="#d3d0fe"/>
+                        <rect x="84" y="27" width="56" height="40" rx="5" fill="#a59bff"/>
+                        <path d="M107 37v19l15-9Z" fill="white"/>
+                    </g>
+                    <path fill="url(#folder)" d="M40 54h37l11 10h66q8 0 7 8l-9 38q-1 7-9 7H51q-8 0-9-8L33 62q-1-8 7-8Z"/>
+                    <path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M87 81h21"/>
+                    <path fill="#f9b36f" d="M38 13q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11"/>
+                    <path fill="#9f92fa" d="M172 37q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M18 77l4 5-4 5-4-5Z"/>
+                </svg>
+                <h3>还没有归档视频</h3>
+                <p>在上方粘贴链接，归档你的第一个视频</p>
+            </div>
+            <div id="video-list" class="video-list"></div>
+        </section>
+
+        <template id="card-content">
+            <span class="video-cover">
+                <svg class="placeholder" viewBox="0 0 48 48" aria-hidden="true">
+                    <rect x="4" y="9" width="40" height="30" rx="6"/>
+                    <path d="M20 17v14l11-7Z" fill="currentColor" stroke="none"/>
+                </svg>
+                <span class="status"></span>
+                <svg class="play" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#171733aa"/><path fill="white" d="M16 11v18l14-9Z"/></svg>
+            </span>
+            <span class="video-info">
+                <span class="video-title"></span>
+                <span class="video-meta"></span>
+                <span class="video-error" hidden></span>
+            </span>
+        </template>
+    </main>
+</body>
+</html>

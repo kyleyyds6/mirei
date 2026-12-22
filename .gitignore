@@ -1,0 +1,10 @@
+cookies.txt
+.env
+mirei.exe
+bin/
+tmp/
+.vscode/
+/mirei
+
+# Local study notes
+docs/side-notes/

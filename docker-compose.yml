@@ -1,0 +1,32 @@
+services:
+  mysql:
+    image: docker.io/library/mysql:8.4
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: mirei           # 首次初始化自动建库，并在此库执行 migrations/*.sql
+      MYSQL_USER: mirei
+      MYSQL_PASSWORD: mireipassword
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+
+  rustfs:
+    image: docker.io/rustfs/rustfs:latest
+    ports:
+      - "9000:9000"                   # S3 API 端口
+      - "9001:9001"                   # Web 控制台端口
+    environment:
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
+      RUSTFS_CONSOLE_ENABLE: "true"   # 开启 Web 控制台
+      RUSTFS_ACCESS_KEY: rustfsadmin
+      RUSTFS_SECRET_KEY: rustfsadmin
+    volumes:
+      - rustfs_data:/data
+
+volumes:
+  mysql_data:
+  rustfs_data:

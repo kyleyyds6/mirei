@@ -2,7 +2,7 @@
 
 ## 1. 新提交标记、配置和转写存储
 
-- [ ] 1.1 人类编写 `migrations/002_video_transcriptions.sql`，新增视频标记、索引、转写表和句子表。AI 在隔离的 MySQL 测试库核验新建与升级两条路径，确认历史行标记为 0、重复任务被拒绝、毫秒字段能容纳 12 小时。
+- [x] 1.1 人类在 `migrations/002_video_transcriptions.sql` 增加视频标记和联合索引，创建仅含 `video_id`、`phase`、`attempt`、`created_at`、`updated_at` 的转写任务表。AI 在 `internal/repo/mysql_migration_test.go` 按迁移阶段组织测试。在隔离 MySQL 库验证新建和从 001 升级，检查索引顺序、历史及旧版新增视频标记为 0、无历史任务，只写视频 ID 即得到 `queued` 和第 1 次尝试，重复或不存在的视频 ID 被拒绝。
 - [ ] 1.2 人类扩展 `internal/config` 与 `.env.example`，说明音频外传、按量计费和临时上传用途。AI 补齐配置测试，验证工具路径默认值、覆盖值、凭证缺失仍允许原服务启动且错误不含密钥。
 - [ ] 1.3 人类在 `internal/model` 和 `internal/repo/mysql_video.go` 表达新增标记、任务及句子，确保只有新版新提交记录写入标记 1。AI 用仓储测试确认旧记录不变、原有列表和 FIFO 查询仍通过。
 - [ ] 1.4 人类在 `internal/repo` 实现按就绪通知建转写行、补建遗漏记录和按尝试序号及原阶段更新。AI 用事务测试覆盖升级前记录、未就绪、归档失败、重复发现和过期写入，核验同一视频仅有一行且建行失败不影响已归档视频。

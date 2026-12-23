@@ -22,6 +22,10 @@ func setValidEnv(t *testing.T) {
 	t.Setenv("YTDLP_BIN", "")
 	t.Setenv("YTDLP_PROXY", "")
 	t.Setenv("YTDLP_COOKIES_FILE", "")
+	t.Setenv("FFMPEG_BIN", "")
+	t.Setenv("FFPROBE_BIN", "")
+	t.Setenv("DASHSCOPE_API_KEY", "")
+	t.Setenv("DASHSCOPE_WORKSPACE_ID", "")
 	t.Setenv("TEMP_DIR", "")
 	t.Setenv("POLL_INTERVAL", "")
 	t.Setenv("HTTP_ADDR", "")
@@ -103,6 +107,72 @@ func TestLoadYTDLPOptions(t *testing.T) {
 					cfg.YTDLPBin, cfg.YTDLPProxy, cfg.YTDLPCookiesFile, tc.wantBin, tc.wantProxy, tc.wantCookies)
 			}
 		})
+	}
+}
+
+func TestLoadMediaTools(t *testing.T) {
+	setValidEnv(t)
+	const (
+		ffmpeg  = "C:/Program Files/FFmpeg/bin/ffmpeg.exe"
+		ffprobe = "D:/媒体工具/ffprobe.exe"
+	)
+	for _, tc := range []struct {
+		name, encoder, probe, wantEncoder, wantProbe string
+	}{
+		{"defaults", "", "", "ffmpeg", "ffprobe"},
+		{"whitespace", "  ", "\t", "ffmpeg", "ffprobe"},
+		{"ffmpeg only", ffmpeg, "", ffmpeg, "ffprobe"},
+		{"ffprobe only", "", ffprobe, "ffmpeg", ffprobe},
+		{"both", " " + ffmpeg + " ", "\t" + ffprobe + " ", ffmpeg, ffprobe},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("FFMPEG_BIN", tc.encoder)
+			t.Setenv("FFPROBE_BIN", tc.probe)
+			cfg, err := Load()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if cfg.FFmpegBin != tc.wantEncoder || cfg.FFprobeBin != tc.wantProbe {
+				t.Errorf("FFmpegBin, FFprobeBin = %q, %q, want %q, %q",
+					cfg.FFmpegBin, cfg.FFprobeBin, tc.wantEncoder, tc.wantProbe)
+			}
+		})
+	}
+}
+
+func TestLoadDashScopeCredentials(t *testing.T) {
+	setValidEnv(t)
+	for _, tc := range []struct{ name, key, workspace string }{
+		{"neither", "", ""},
+		{"key only", "test-key", ""},
+		{"workspace only", "", "test-workspace"},
+		{"whitespace", "  ", "\t"},
+		{"both", "  test-key  ", "\ttest-workspace "},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("DASHSCOPE_API_KEY", tc.key)
+			t.Setenv("DASHSCOPE_WORKSPACE_ID", tc.workspace)
+			cfg, err := Load()
+			if err != nil {
+				t.Fatal("optional transcription credentials blocked configuration loading")
+			}
+			if cfg.DashScopeAPIKey != strings.TrimSpace(tc.key) || cfg.DashScopeWorkspaceID != strings.TrimSpace(tc.workspace) {
+				t.Error("unexpected DashScope credentials after trimming")
+			}
+		})
+	}
+}
+
+func TestLoadErrorOmitsDashScopeKey(t *testing.T) {
+	setValidEnv(t)
+	const key = "test-only-dashscope-secret"
+	t.Setenv("DASHSCOPE_API_KEY", key)
+	t.Setenv("DASHSCOPE_WORKSPACE_ID", "test-workspace")
+	t.Setenv("POLL_INTERVAL", "invalid")
+	if _, err := Load(); err == nil || !strings.Contains(err.Error(), "POLL_INTERVAL") {
+		t.Fatal("expected an error identifying POLL_INTERVAL")
+	} else if strings.Contains(err.Error(), key) {
+		t.Fatal("configuration error disclosed the DashScope API key")
 	}
 }
 

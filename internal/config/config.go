@@ -28,6 +28,12 @@ type Config struct {
 
 	HTTPAddr   string
 	PresignTTL time.Duration
+
+	FFmpegBin  string
+	FFprobeBin string
+
+	DashScopeAPIKey      string
+	DashScopeWorkspaceID string
 }
 
 func Load() (Config, error) {
@@ -72,6 +78,14 @@ func Load() (Config, error) {
 	cfg.YTDLPBin = getEnvDefault("YTDLP_BIN", "yt-dlp")
 	cfg.YTDLPProxy = getEnv("YTDLP_PROXY")
 	cfg.YTDLPCookiesFile = getEnv("YTDLP_COOKIES_FILE")
+
+	// FFmpeg
+	cfg.FFmpegBin = getEnvDefault("FFMPEG_BIN", "ffmpeg")
+	cfg.FFprobeBin = getEnvDefault("FFPROBE_BIN", "ffprobe")
+
+	// DashScope
+	cfg.DashScopeAPIKey = getEnv("DASHSCOPE_API_KEY")
+	cfg.DashScopeWorkspaceID = getEnv("DASHSCOPE_WORKSPACE_ID")
 
 	// Worker
 	cfg.TempDir = getEnvDefault(

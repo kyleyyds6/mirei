@@ -107,9 +107,59 @@ func TestCreateAndGetByID(t *testing.T) {
 	if got.Status != model.StatusQueued {
 		t.Fatalf("unexpected status: %s", got.Status)
 	}
+	if !video.TranscriptionRequested || !got.TranscriptionRequested {
+		t.Error("expected transcription requested on both created and reloaded video")
+	}
 
 	if got.CreatedAt.IsZero() || got.UpdatedAt.IsZero() {
 		t.Fatal("timestamps should not be zero")
+	}
+}
+
+func TestOnlyNewSubmissionsRequestTranscription(t *testing.T) {
+	tx := setupTestTx(t)
+	ctx := t.Context()
+	repo := NewMySQLVideoRepository(tx)
+
+	// 模拟旧版应用提交的视频在升级后才完成归档。
+	if err := tx.Exec(`INSERT INTO videos (source_url, created_at)
+		VALUES ('https://example.org/legacy', '2020-01-01 00:00:00')`).Error; err != nil {
+		t.Fatal(err)
+	}
+	var oldID int64
+	if err := tx.Raw("SELECT LAST_INSERT_ID()").Row().Scan(&oldID); err != nil {
+		t.Fatal(err)
+	}
+	video, err := repo.Create(ctx, "https://example.org/new")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := repo.MarkReady(ctx, oldID, "legacy", "legacy.mp4", ""); err != nil {
+		t.Fatal(err)
+	}
+
+	list := NewMySQLVideoRepository(tx.Where("id IN ?", []int64{oldID, video.ID}))
+	items, err := list.List(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(items) != 2 || items[0].ID != video.ID || items[1].ID != oldID {
+		t.Fatalf("expected new video followed by legacy video, got %+v", items)
+	}
+	if !items[0].TranscriptionRequested || items[1].TranscriptionRequested {
+		t.Error("expected only the new video to request transcription in the list")
+	}
+	for _, tc := range []struct {
+		id   int64
+		want int
+	}{{oldID, 0}, {video.ID, 1}} {
+		var flag int
+		if err := tx.Raw("SELECT transcription_requested FROM videos WHERE id = ?", tc.id).Row().Scan(&flag); err != nil {
+			t.Fatal(err)
+		}
+		if flag != tc.want {
+			t.Errorf("video %d transcription_requested = %d, want %d", tc.id, flag, tc.want)
+		}
 	}
 }
 

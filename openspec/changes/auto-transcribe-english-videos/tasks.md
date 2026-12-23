@@ -4,7 +4,7 @@
 
 - [x] 1.1 人类在 `migrations/002_video_transcriptions.sql` 增加视频标记和联合索引，创建仅含 `video_id`、`phase`、`attempt`、`created_at`、`updated_at` 的转写任务表。AI 在 `internal/repo/mysql_migration_test.go` 按迁移阶段组织测试。在隔离 MySQL 库验证新建和从 001 升级，检查索引顺序、历史及旧版新增视频标记为 0、无历史任务，只写视频 ID 即得到 `queued` 和第 1 次尝试，重复或不存在的视频 ID 被拒绝。
 - [x] 1.2 人类扩展 `internal/config` 与 `.env.example`，说明音频外传、按量计费和临时上传用途。AI 补齐配置测试，验证工具路径默认值、覆盖值、凭证缺失仍允许原服务启动且错误不含密钥。
-- [ ] 1.3 人类在 `internal/model` 和 `internal/repo/mysql_video.go` 表达新增标记、任务及句子，确保只有新版新提交记录写入标记 1。AI 用仓储测试确认旧记录不变、原有列表和 FIFO 查询仍通过。
+- [x] 1.3 人类在 `internal/model` 和 `internal/repo/mysql_video.go` 表达视频标记与 002 的五列任务模型，确保只有新版新提交记录写入标记 1。AI 用仓储测试确认旧记录不变、原有列表和 FIFO 查询仍通过。
 - [ ] 1.4 人类在 `internal/repo` 实现按就绪通知建转写行、补建遗漏记录和按尝试序号及原阶段更新。AI 用事务测试覆盖升级前记录、未就绪、归档失败、重复发现和过期写入，核验同一视频仅有一行且建行失败不影响已归档视频。
 - [ ] 1.5 人类在 `internal/repo` 实现任务查询、结果发布事务及有序读取。AI 验证长英文全文、标点、词数组、编号 0 和空编号均可往返，句子写入中断时事务回滚且查不到半份文案。
 - [ ] 1.6 人类编写 `migrations/003_task_dispatch.sql` 并扩展 `internal/model`，增加归档和转写的可空投递时间与索引。AI 在隔离库验证新建和升级路径，旧排队视频可补发，历史标记和已完成状态不变。

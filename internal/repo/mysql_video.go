@@ -36,8 +36,9 @@ func (r *MySQLVideoRepository) Create(
 	ctx context.Context, sourceURL string,
 ) (*model.Video, error) {
 	video := &model.Video{
-		SourceURL: sourceURL,
-		Status:    model.StatusQueued,
+		SourceURL:              sourceURL,
+		Status:                 model.StatusQueued,
+		TranscriptionRequested: true,
 	}
 
 	if err := r.db.WithContext(ctx).Create(video).Error; err != nil {

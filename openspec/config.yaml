@@ -19,7 +19,7 @@ context: |
   - Go 服务签发短时效预签名 GET URL，浏览器直接从私有对象存储读取视频和封面。
 
   协作约定
-  - 遵循仓库根目录 AGENTS.md。AI 自主完成美术设计和前端界面，包括 HTML、CSS 和纯界面交互的 JavaScript。人类负责前后端交互逻辑、后端业务源码和功能实现配置。AI 负责分步引导、编写和运行测试、评审与验收。文档使用简体中文，命令示例使用 Git Bash / POSIX 语法。
+  - 遵循仓库根目录 AGENTS.md。Codex 分步引导人类编写前后端交互逻辑、后端业务源码和功能实现配置，并负责评审与验收。Codex 通过 Orca 将美术设计、前端界面（HTML、CSS 和纯界面交互的 JavaScript）及测试交给 Antigravity。文档使用简体中文，命令示例使用 Git Bash / POSIX 语法。
 
 rules:
   proposal:
@@ -37,7 +37,7 @@ rules:
 operations:
   apply:
     guidance:
-      - 展示当前进度和下一项待办，按仓库根目录 AGENTS.md 的分工推进。AI 自主完成美术设计、界面实现和调试，分步引导人类完成前后端交互逻辑、后端和配置。AI 直接维护并运行测试，结合只读检查确认全部验收条件通过后再勾选任务。
+      - 展示当前进度和下一项待办，按仓库根目录 AGENTS.md 的分工推进。Codex 引导人类编写生产代码，通过 Orca 将界面实现与调试、测试编写与运行交给 Antigravity。Codex 核对实际改动和验证结果，确认全部验收条件通过后再勾选任务。
       - 遇到需求不明确、设计缺口或范围变更时，暂停受影响的任务并建议更新相应 OpenSpec 产物。
   archive:
     guidance:
